@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796903704105,
+      "tag": "0000_dsai_private_workdesk",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796904114655,
+      "tag": "0001_dsai_workdesk_daily_quota",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796904413102,
+      "tag": "0002_secure_workdesk_quota_release",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796905041166,
+      "tag": "0003_protect_profile_identity_mapping",
+      "breakpoints": true
+    }
+  ]
+}

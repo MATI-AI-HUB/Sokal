@@ -1,0 +1,103 @@
+{
+  "source": "code archive: dsai-main_14.zip; supplemental function_main_pasted.txt",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "client/src, shared, server, and README.md in dsai-main_14.zip",
+      "outcome": "built a Bengali-first public page, selected policy pages, email auth screens, and a private saved Workdesk; most source routes and server features remain unmigrated",
+      "status": "partial",
+      "next_action": "Port the remaining source routes, admin surfaces, and server/API behavior; do not describe the migration as complete."
+    },
+    {
+      "capability": "schema",
+      "source": "drizzle/schema.ts and supabase/migrations/*; 26 Drizzle tables and active SQL migrations detected",
+      "outcome": "created Cloud profiles, separate roles, private workspaces/messages, and a server-only Dhaka-day question counter; source tables beyond this core are not migrated",
+      "status": "partial",
+      "next_action": "Migrate the remaining source schema as its associated pages and server behavior are ported."
+    },
+    {
+      "capability": "records",
+      "source": "No application record export was attached; the source scan reports exports absent.",
+      "outcome": "pending",
+      "status": "blocked",
+      "next_action": "After the preview, request sanitized CSV or JSON exports for application tables and users."
+    },
+    {
+      "capability": "auth identities",
+      "source": "client/src/lib/supabaseAuthClient.ts and auth-related server code; source uses email/password accounts and anonymous guest sessions",
+      "outcome": "implemented new email sign-in/sign-up and profile creation in Lovable Cloud; source identities are not imported, and anonymous sessions are not recreated",
+      "status": "blocked",
+      "next_action": "Request a user export with original IDs, email addresses, profiles, roles, and memberships after preview; then perform verified first-login/password setup."
+    },
+    {
+      "capability": "authorization",
+      "source": "server auth procedures, client/src/lib/routeAccess.ts, Drizzle users role field, and RLS migrations",
+      "outcome": "created separate role storage and owner-scoped RLS for core workspaces; source role rows, admin screens, and cross-account privacy checks remain pending",
+      "status": "partial",
+      "next_action": "Import role assignments only after user identity mapping, port the admin surfaces, and verify another account cannot read private work."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Manus-compatible S3 storage, Cloudflare R2 references, and Supabase Storage function usage; uploaded objects were not included",
+      "outcome": "file uploads remain disabled in the preview because malware scanning and uploaded bytes were not included",
+      "status": "blocked",
+      "next_action": "Rebuild the scan-before-use workflow, configure private Cloud storage, and request a file-byte export if existing files must move."
+    },
+    {
+      "capability": "external providers",
+      "source": "OpenRouter, Gemini/OpenAI/Anthropic/Perplexity BYOK, MCP, Turnstile, S3/R2, and billing references in source",
+      "outcome": "added a consent-gated hosted AI path for Workdesk; source OpenRouter/BYOK, MCP, Turnstile, R2/S3, malware scanner, and billing provider setups are not migrated",
+      "status": "partial",
+      "next_action": "Rebuild the retained provider connections and request only required user-owned credentials through the secure form before live verification."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Manifest routes include health, file, tRPC, and scheduled API paths; two function folders are dsai-health and dsai-image-generate",
+      "outcome": "protected Workdesk inference is implemented; source health, file, tRPC, and scheduled API contracts are not migrated",
+      "status": "pending",
+      "next_action": "Port health, file, tRPC, and scheduled endpoints plus the two source functions with input validation; preserve each established caller contract."
+    },
+    {
+      "capability": "callbacks",
+      "source": "Source OAuth callback and storage proxy paths",
+      "outcome": "new email confirmation returns to the public login page; source OAuth and storage proxy callbacks are not migrated",
+      "status": "partial",
+      "next_action": "Replace old auth callbacks and preserve the other callback URLs after mapping their production callers."
+    },
+    {
+      "capability": "webhooks",
+      "source": "server/billingWebhook.ts and /api/billing/webhook; signature verification is present",
+      "outcome": "source billing webhook logic is not migrated",
+      "status": "pending",
+      "next_action": "Port signature verification and event idempotency; request the existing signing secret securely before verification."
+    },
+    {
+      "capability": "schedules",
+      "source": "Supabase migrations schedule document-task processing and YARA keepalive jobs",
+      "outcome": "source document-processing and YARA schedules are not migrated or changed",
+      "status": "pending",
+      "next_action": "Identify active jobs and callers, preserve their targets, and document exact URL changes before cutover."
+    },
+    {
+      "capability": "secrets",
+      "source": "Environment-variable names found in the archive; no secret values were copied into the ledger",
+      "outcome": "no source secret values were copied; hosted Workdesk uses managed AI access, while retained provider credentials are absent",
+      "status": "pending",
+      "next_action": "Request the required retained-provider values through the secure form only after their adapters are implemented and before verification."
+    },
+    {
+      "capability": "cutover",
+      "source": "No production repository URL or cutover approval was provided; an archive was attached",
+      "outcome": "source production services and callers have not been changed; no cutover was performed",
+      "status": "pending",
+      "next_action": "Document external callback, webhook, and scheduled-job URL updates after the replacement endpoints pass verification."
+    },
+    {
+      "capability": "verification",
+      "source": "Preview and source code; no imported records, account export, or provider credentials were supplied",
+      "outcome": "verified public pages, the email form, signed-out gate, signed-in private workspace creation and read after reload, sign-out gate, and six focused tests; AI inference, sign-up email delivery, source provider paths, cross-account isolation, and the final automatic build are not confirmed",
+      "status": "partial",
+      "next_action": "Recheck the automatic build after its next refresh; then verify the user/provider paths after exports and secure credentials arrive."
+    }
+  ]
+}

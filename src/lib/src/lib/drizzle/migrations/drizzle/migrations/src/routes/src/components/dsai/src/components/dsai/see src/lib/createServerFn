@@ -1,0 +1,24 @@
+// src/lib/ai-tasks.functions.ts
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+const taskSchema = z.object({
+  taskType: z.enum(["summarize", "translate", "government_form", "custom"]),
+  inputContent: z.string().min(1).max(12000),
+  targetLanguage: z.enum(["bn", "en"]).default("bn"),
+});
+
+export const processAITask = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => taskSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    // 1. Verify user session and quota via context.supabase
+    // 2. Execute secure model call (via Lovable AI Gateway or provider SDK)
+    // 3. Persist log or result to the database if required
+    return {
+      success: true,
+      resultText: "Generated output...",
+      tokensUsed: 120,
+    };
+  });
